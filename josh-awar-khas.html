@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moon Herbal - Josh Awar Khas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Raleway:wght@300;400;600;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF6B00;
+    --deep-orange: #CC4400;
+    --gold: #FFB800;
+    --dark: #1A0800;
+    --cream: #FFF5E6;
+    --red: #C0392B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    font-family: 'Raleway', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 60%, #FF6B00 0%, #CC2200 40%, #1A0800 80%);
+  }
+
+  /* Animated sun glow */
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, #FFD700 0%, #FF6B00 40%, transparent 70%);
+    border-radius: 50%;
+    top: 10%; left: 50%;
+    transform: translateX(-50%);
+    animation: pulse 3s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+    50% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+  }
+
+  /* Grain texture */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeUp 1s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .brand-tag {
+    display: inline-block;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    padding: 6px 20px;
+    border-radius: 40px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
+    text-shadow:
+      0 0 40px rgba(255, 184, 0, 0.8),
+      0 4px 20px rgba(0,0,0,0.6);
+    letter-spacing: 0.05em;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    margin: 1rem 0 2.5rem;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  .tagline {
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 3rem;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    color: var(--dark);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 18px 50px;
+    border-radius: 60px;
+    text-decoration: none;
+    box-shadow: 0 8px 40px rgba(255,184,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 16px 60px rgba(255,184,0,0.7), 0 4px 16px rgba(0,0,0,0.4);
+  }
+
+  .badges {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+    animation: fadeUp 1s ease 0.7s both;
+  }
+
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .badge-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%; transform: translateX(-50%);
+    z-index: 2;
+    animation: bounce 2s ease infinite;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ---- FEATURES ---- */
+  .features {
+    background: linear-gradient(180deg, #1A0800 0%, #2D0D00 50%, #1A0800 100%);
+    padding: 6rem 2rem;
+    position: relative;
+  }
+
+  .features::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: #fff;
+    text-align: center;
+    margin-bottom: 4rem;
+    text-shadow: 0 0 30px rgba(255,184,0,0.4);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    background: linear-gradient(135deg, rgba(255,107,0,0.1), rgba(255,184,0,0.05));
+    border: 1px solid rgba(255,184,0,0.2);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(255,184,0,0.08), transparent 60%);
+  }
+
+  .feature-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255,184,0,0.5);
+    box-shadow: 0 20px 60px rgba(255,107,0,0.2);
+  }
+
+  .feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1.2rem;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(255,184,0,0.5));
+  }
+
+  .feature-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .feature-desc {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ---- HERBAL BADGE STRIP ---- */
+  .strip {
+    background: linear-gradient(135deg, var(--deep-orange), var(--orange), var(--gold));
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .strip-text {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1rem, 3vw, 1.8rem);
+    color: var(--dark);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  /* ---- TESTIMONIALS ---- */
+  .testimonials {
+    background: var(--dark);
+    padding: 6rem 2rem;
+    position: relative;
+  }
+
+  .testimonials::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .testimonial-card {
+    background: rgba(255,107,0,0.07);
+    border: 1px solid rgba(255,184,0,0.15);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .quote-mark {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 4rem;
+    color: var(--orange);
+    line-height: 0.5;
+    margin-bottom: 1rem;
+    display: block;
+    opacity: 0.6;
+  }
+
+  .testimonial-text {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  /* ---- CTA FOOTER ---- */
+  .cta-section {
+    background: radial-gradient(ellipse at center, #CC4400 0%, #1A0800 70%);
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,184,0,0.15), transparent 70%);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .cta-big {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.5rem, 5vw, 3.5rem);
+    color: #fff;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 40px rgba(255,184,0,0.6);
+  }
+
+  .cta-sub {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    letter-spacing: 0.05em;
+  }
+
+  .cta-btn-large {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    color: var(--dark);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 22px 60px;
+    border-radius: 80px;
+    text-decoration: none;
+    box-shadow: 0 10px 50px rgba(255,184,0,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .cta-btn-large:hover {
+    transform: scale(1.05);
+    box-shadow: 0 16px 70px rgba(255,184,0,0.7);
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: #0D0400;
+    padding: 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(255,184,0,0.1);
+  }
+
+  footer p {
+    color: rgba(255,255,255,0.3);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+  }
+
+  footer .moon-logo {
+    font-family: 'Cinzel Decorative', serif;
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Disclaimer */
+  .disclaimer {
+    background: rgba(255,255,255,0.03);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 1rem 2rem;
+    text-align: center;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.2);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="brand-tag">🌿 Moon Herbal — 100% Natural</div>
+
+    <h1 class="hero-title">JOSH <span>AWAR</span><br>KHAS</h1>
+    <p class="hero-subtitle">For Stamina &amp; Excitement</p>
+    <p class="tagline">"Make Love Longer than ever..."</p>
+
+    <a href="#order" class="cta-btn">🔥 Abhi Order Karein</a>
+
+    <div class="badges">
+      <div class="badge">
+        <div class="badge-icon">🌿</div>
+        <span>100% Herbal</span>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">✅</div>
+        <span>Safe & Natural</span>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">⚡</div>
+        <span>Fast Results</span>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">🔒</div>
+        <span>Discreet Delivery</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <span>▼</span>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features">
+  <p class="section-label">Kyon Chunein Josh Awar Khas?</p>
+  <h2 class="section-title">Khaas Fayde</h2>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">⚡</span>
+      <h3 class="feature-title">Stamina Boost</h3>
+      <p class="feature-desc">Shaktishali herbal formula jo aapki stamina aur energy ko naturally badhata hai — bina kisi side effect ke.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🌿</span>
+      <h3 class="feature-title">100% Natural</h3>
+      <p class="feature-desc">Asli jandibutiyon se bana, koi chemical nahi, koi artificial additive nahi. Sirf pure prakriti ka essence.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💪</span>
+      <h3 class="feature-title">Mard Ki Taqat</h3>
+      <p class="feature-desc">Purush shakti ko dobara jagaye. Aatmavishwas badhaaye aur rishte ko naya josh den.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">❤️</span>
+      <h3 class="feature-title">Romantic Life</h3>
+      <p class="feature-desc">Partner ko khush rakhein, naye rishton ki neenv rakhen — Josh Awar Khas ke saath ek behtar kal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STRIP ===== -->
+<div class="strip">
+  <p class="strip-text">🌿 100% Herbal · No Side Effects · Clinically Trusted · For Men Only 🌿</p>
+</div>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+  <p class="section-label">Hamara Parivaar Kehta Hai</p>
+  <h2 class="section-title">Real Reviews</h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Bahut achha product hai. Maine 1 mahine use kiya aur fark clearly mehsoos hua. Bilkul natural feel aur koi side effect nahi.</p>
+      <p class="testimonial-author">— Rajesh K., Delhi</p>
+    </div>
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Josh Awar Khas ne meri zindagi badal di. Meri wife bhi bahut khush hai. Moon Herbal ka shukriya!</p>
+      <p class="testimonial-author">— Suresh M., Mumbai</p>
+    </div>
+    <div class="testimonial-card">
+      <span class="quote-mark">"</span>
+      <div class="stars">★★★★☆</div>
+      <p class="testimonial-text">Pehle kai products try kiye, kuch kaam nahi aaye. Yeh genuinely asar karta hai. Herbal hone ki wajah se safe bhi lagta hai.</p>
+      <p class="testimonial-author">— Anil T., Jaipur</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section" id="order">
+  <h2 class="cta-big">Ab Intezaar Kyun?</h2>
+  <p class="cta-sub">Apni zindagi mein nayi roshni laiye — aaj hi Josh Awar Khas mangwaiye</p>
+  <a href="tel:+911234567890" class="cta-btn-large">📞 Call / WhatsApp Karein</a>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="moon-logo">🌙 Moon Herbal</div>
+  <p>© 2024 Moon Herbal. Sab haq surakshit hain.</p>
+  <div class="disclaimer">
+    Disclaimer: Yeh product ayurvedic/herbal formula hai. Results individual se alag ho sakte hain. Kisi bhi bimari ke liye doctor ki salah lein.
+  </div>
+</footer>
+
+</body>
+</html>
